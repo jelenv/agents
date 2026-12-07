@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review Design"
+  short_description: "Design review against the codebase and a rival; read-only"
+  default_prompt: "Use $review-design to review the design and architecture."
+policy:
+  allow_implicit_invocation: false

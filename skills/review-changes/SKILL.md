@@ -13,7 +13,7 @@ Scope, review passes and findings format: [`REVIEW.md`](REVIEW.md) — read it f
 ## Steps
 
 1. **Scope** — per REVIEW.md.
-2. **Passes** — all four, per REVIEW.md.
+2. **Passes** — every pass, per REVIEW.md.
 3. **Report** — the findings, then the checks you actually ran. Done when the report ends with a question: which findings to apply?
    - **Autofix**, only when the user asks for it with the invocation ("autofix", "fix what holds up"): instead of the report, work through [`TRIAGE.md`](TRIAGE.md) — baseline, triage, recheck, report.
 
