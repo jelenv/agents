@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writing for Humans"
+  short_description: "Plain, practical writing for human readers"
+
+policy:
+  allow_implicit_invocation: false

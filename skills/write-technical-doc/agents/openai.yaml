@@ -1,0 +1,6 @@
+interface:
+  display_name: "Write Technical Doc"
+  short_description: "RFCs, specs and assessments for engineers and PMs"
+
+policy:
+  allow_implicit_invocation: false

@@ -10,11 +10,11 @@ Default is uncommitted; the other scopes only when the user asks for them. Done 
 
 ## Review passes
 
-First read the repo's `AGENTS.md` / README, then the full touched files and their callers, until you can state what the change does and why. Run every pass over the whole scope; a pass is done when it has findings or an explicit "nothing found". Settle uncertain semantics with cheap real experiments: a local `python -m http.server` plus real `curl`, a scratch script, a focused test run.
+First read the repo's `AGENTS.md` / README, then the full touched files and their callers, until you can state what the change does and why. Run every pass over the whole scope; a pass is done when it has covered every touched file and ends in findings or an explicit "nothing found". Settle uncertain semantics with cheap real experiments: a scratch script, a focused test run, a local server hit with real requests.
 
 1. **Bugs** — wrong behaviour on any path: edge cases, error handling, concurrency, security, compatibility.
-2. **Simplify** — the same behaviour with less: dead or duplicated code, needless indirection, seams only tests use, logic an existing helper, library or framework feature already covers, branches that collapse, a simpler data shape. Plus **slop**: narrating comments and logging, defensive checks and `try`/`catch` on trusted paths, casts that only silence the type checker, nesting an early return flattens, naming and error handling that drift from the surrounding code.
-3. **Optimize** — the same behaviour, cheaper: redundant I/O, queries or network calls, N+1 patterns, repeated work in loops, avoidable allocations, blocking calls. Each finding names the cost it saves and whether that path is hot enough to matter.
+2. **Simplification** — the same behaviour with less: dead or duplicated code, needless indirection, seams only tests use, logic an existing helper, library or framework feature already covers, branches that collapse, redundant or derivable state, a simpler data shape. Plus **slop**: narrating comments and logging, defensive checks and `try`/`catch` on trusted paths, casts that only silence the type checker, nesting an early return flattens, naming and error handling that drift from the surrounding code.
+3. **Efficiency** — the same behaviour, cheaper: redundant I/O, queries or network calls, N+1 patterns, repeated work in loops, independent operations run sequentially, avoidable allocations, blocking calls on startup or hot paths. Each finding names the cost it saves and whether that path is hot enough to matter.
 4. **Tests** — each test guards a real behaviour or regression. Check every touched test against the Junk patterns in [`test-audit`](../test-audit/SKILL.md); a match is a finding unless that skill's Retention bar names the contract it guards.
 
 ## Findings

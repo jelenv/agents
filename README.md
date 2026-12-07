@@ -5,11 +5,13 @@ of instructions in a `SKILL.md` file that a coding agent reads when you invoke i
 
 ## Choose a skill
 
-- [review-changes](skills/review-changes/SKILL.md) reviews uncommitted changes (the default), a whole branch, or a pull request in four passes: bugs, simplifications, optimizations, and test value. It reports numbered findings with a verdict (Ship, Ship after fixes, or Rethink) and edits only the findings you pick.
-- [simplify-optimize](skills/simplify-optimize/SKILL.md) finds and applies simplifications, cleanup of AI-generated slop, and optimizations that keep behaviour unchanged. It checks the tests before and after.
+- [review-changes](skills/review-changes/SKILL.md) reviews uncommitted changes (the default), a whole branch, or a pull request in four passes: bugs, simplification, efficiency, and test value. By default it reports numbered findings with a verdict (Ship, Ship after fixes, or Rethink) and edits only the findings you pick; with `autofix` it triages and applies what holds up.
+- [simplify-optimize](skills/simplify-optimize/SKILL.md) relentlessly debloats uncommitted changes, a branch, or a pull request across six passes (reuse, simplification, comments, efficiency, altitude, and junk tests) while keeping behaviour unchanged. It checks tests before and after and applies fixes straight away.
 - [deep-review-pr](skills/deep-review-pr/SKILL.md) follows the code beyond the diff to check the root cause, assess the fix, and identify what remains unproven. It also handles reviews of local, uncommitted changes.
 - [test-audit](skills/test-audit/SKILL.md) checks whether tests catch meaningful regressions. Use it when writing tests or auditing an existing suite. It includes a guide for auditing a whole subsystem.
 - [rebase-on-main](skills/rebase-on-main/SKILL.md) rebases the current branch onto the repository's mainline, works through conflicts, and validates the result. It stops before pushing.
+- [writing-for-humans](skills/writing-for-humans/SKILL.md) writes or revises documentation, explanations, emails, and other practical prose for human readers, cutting marketing language, dense checklists, and AI-sounding filler.
+- [write-technical-doc](skills/write-technical-doc/SKILL.md) writes or revises substantial technical documents (RFCs, architecture specs, assessments, migration plans) with a verified fact ledger, clear structure for outside readers, and exact references engineers can build from.
 
 ## Other useful skills
 
@@ -29,7 +31,7 @@ cp -R skills/test-audit ~/.claude/skills/
 
 Then ask your agent to use `test-audit`. Installation paths and invocation syntax vary by agent.
 
-`review-changes` uses `test-audit` for its test pass, and `simplify-optimize` uses `review-changes`. Install them together.
+`review-changes` uses `test-audit` for its test pass, and `simplify-optimize` uses both `review-changes` and `test-audit`. `write-technical-doc` builds on `writing-for-humans`. Install paired skills together.
 
 ## Credits
 
@@ -40,6 +42,6 @@ I adapted it to use each repository's own tools and validation commands.
 [deep-review-pr](skills/deep-review-pr/SKILL.md) is adapted from
 [github-deep-review by Peter Steinberger (steipete)](https://github.com/steipete/agent-scripts/blob/main/skills/github-deep-review/SKILL.md). I added branch, worktree, and local-change review workflows and removed reliance on a specific hosting service.
 
-`review-changes`, `simplify-optimize`, `rebase-on-main`, and my changes to the adapted skills are available under the root [MIT license](LICENSE).
+`review-changes`, `simplify-optimize`, `rebase-on-main`, `writing-for-humans`, `write-technical-doc`, and my changes to the adapted skills are available under the root [MIT license](LICENSE).
 
 Keep the applicable license notices when copying or redistributing these skills.
